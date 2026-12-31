@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مفاجئة لـ زوزي 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: #0b0b0f;
+      background-image: radial-gradient(circle at top, #1f101b 0%, #0b0b0f 70%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* البطاقة الرئيسية */
+    .card {
+      background: rgba(20, 20, 28, 0.88);
+      border: 2px solid #ff4d8d;
+      border-radius: 25px;
+      padding: 35px 25px;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(255, 77, 141, 0.35), inset 0 0 15px rgba(255, 77, 141, 0.12);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 10;
+      transition: all 0.4s ease;
+    }
+
+    h2 {
+      color: #ff85b3;
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px rgba(255, 77, 141, 0.5);
+    }
+
+    p {
+      color: #e6d5dc;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .progress {
+      font-size: 0.9rem;
+      color: #ff85b3;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      min-height: 54px;
+      position: relative;
+    }
+
+    button {
+      background: linear-gradient(45deg, #ff2e7a, #ff6699);
+      color: white;
+      border: 2px solid #ff99bb;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(255, 46, 122, 0.5);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, left 0.18s ease, top 0.18s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 77, 141, 0.9);
+    }
+
+    .btn-outline {
+      background: rgba(15, 15, 22, 0.95);
+      border: 2px solid #ff4d8d;
+      color: #ff85b3;
+      box-shadow: 0 0 12px rgba(255, 77, 141, 0.35);
+    }
+
+    /* حالة الهروب الحقيقية لزر لا */
+    #runawayBtn.escaping {
+      position: fixed;
+      z-index: 9999;
+      margin: 0;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* زر الهدية */
+    .gift-box {
+      font-size: 5rem;
+      cursor: pointer;
+      display: inline-block;
+      animation: bounce 1.5s infinite;
+      margin: 15px 0;
+      filter: drop-shadow(0 0 20px rgba(255, 77, 141, 0.85));
+      user-select: none;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-15px) scale(1.1); }
+    }
+
+    /* شارة الأغنية */
+    .now-playing {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #ff4d8d;
+      background: rgba(255, 77, 141, 0.14);
+      color: #ff99bb;
+      font-size: 0.95rem;
+      box-shadow: 0 0 12px rgba(255, 77, 141, 0.25);
+    }
+
+    /* الورد والقلوب المتساقطة */
+    .particle {
+      position: fixed;
+      top: -50px;
+      font-size: 2rem;
+      user-select: none;
+      pointer-events: none;
+      z-index: 999;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* شاشة الانفجار النهائي */
+    #final-message {
+      display: none;
+    }
+    #final-message h2 {
+      font-size: 1.8rem;
+      color: #ff4d8d;
+    }
+
+    .audio-note {
+      display: none;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #ffb3cf;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الأغنية: حسين الغزال - كل سنة حبك أظل -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="اغنية كل سنة حبك اظل - موقع مطبعه.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <!-- السؤال 1 -->
+    <div class="step active" id="step1">
+      <div class="progress">السؤال 1 من 4 💕</div>
+      <h2>هلاااااااععععع زهوراتييي🥰..</h2>
+      <p>تترين يروحي هذا اخر يوم ب2026؟شنو افضل شي حصلتي بهاي السنه؟😇</p>
+      <div class="buttons">
+        <button onclick="nextStep(2)">أكيد انت يعشقيي 💖</button>
+        <button class="btn-outline" onclick="nextStep(2)">همينه انت 😋</button>
+      </div>
+    </div>
+
+    <!-- السؤال 2 -->
+    <div class="step" id="step2">
+      <div class="progress">السؤال 2 من 4 ✨</div>
+      <h2>سؤال ثاني الج..</h2>
+      <p>تعرفين إنو ضحكتج هي السبب الرئيسي اللي يخليني أبتسم وأنسى كل تعبي؟</p>
+      <div class="buttons">
+        <button onclick="nextStep(3)">أي أعرف 😋</button>
+        <button class="btn-outline" onclick="nextStep(3)">فدوة الك 💞</button>
+      </div>
+    </div>
+
+    <!-- السؤال 3 (مع زر لا اللي يهرب فعلياً) -->
+    <div class="step" id="step3">
+      <div class="progress">السؤال 3 من 4 🌹</div>
+      <h2>هسه سؤال خطير..</h2>
+      <p>ممكمن تدزيلي بصمة؟😋🙈</p>
+      <div class="buttons">
+        <button onclick="nextStep(4)">تدلل سوجييي 🤭</button>
+        <button type="button" class="btn-outline" id="runawayBtn">لا 😝</button>
+      </div>
+    </div>
+
+    <!-- السؤال 4 -->
+    <div class="step" id="step4">
+      <div class="progress">السؤال 4 من 4 💍</div>
+      <h2>آخر سؤال..</h2>
+      <p>مستعدة نقضي عمرنا الجاي كله سوية يحوريتي وفرحة سنينيي🙈💖؟</p>
+      <div class="buttons">
+        <button onclick="nextStep(5)">أي طبعاً للأبد ♾️💖</button>
+      </div>
+    </div>
+
+    <!-- الخطوة 5: الهدية -->
+    <div class="step" id="step5">
+      <div class="progress">المفاجئة الأخيرة 🎁</div>
+      <h2>هاي هديتج يا روحي</h2>
+      <p>دوسي على صندوق الهدية وشوفي شنو يطلع الج..</p>
+      <div class="gift-box" onclick="explodeSurprise()">🎁</div>
+    </div>
+
+    <!-- الرسالة بعد الانفجار -->
+    <div id="final-message">
+      <h2>أحبج يا زوزي 🌹❤️</h2>
+      <p>شكراً لأنك بحياتي، وجودج هو أحلى نعمة عندي. ربي يخليج الي ولا يحرمني منج أبداً لجججج اعشقججججج😭💗 💕</p>
+      <div class="now-playing">🎵 حسين الغزال — كل سنة حبك أظل</div>
+      <div class="buttons">
+        <button onclick="startRoseShower()">دوسي لورد أكثر يا وردايتييي 🌸</button>
+        <button type="button" class="btn-outline" onclick="toggleMusic()">إيقاف / تشغيل الصوت 🔊</button>
+      </div>
+      <div class="audio-note" id="audioNote">تأكد من وجود ملف hussain-al-ghazal-kol-sana.mp3 بنفس فولدر index.html</div>
+    </div>
+  </div>
+
+  <script>
+    const runawayBtn = document.getElementById('runawayBtn');
+
+    function nextStep(stepNumber) {
+      // رجّع زر الهروب لمكانه الطبيعي من ننتقل لغير سؤال
+      if (runawayBtn) {
+        runawayBtn.classList.remove('escaping');
+        runawayBtn.style.left = '';
+        runawayBtn.style.top = '';
+      }
+
+      document.querySelectorAll('.step').forEach(step => {
+        step.classList.remove('active');
+      });
+      document.getElementById('step' + stepNumber).classList.add('active');
+    }
+
+    // هروب حقيقي لزر "لا" داخل حدود الشاشة
+    function moveButton(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      if (!runawayBtn) return;
+
+      runawayBtn.classList.add('escaping');
+
+      const padding = 16;
+      const btnWidth = runawayBtn.offsetWidth || 110;
+      const btnHeight = runawayBtn.offsetHeight || 50;
+
+      const maxX = Math.max(padding, window.innerWidth - btnWidth - padding);
+      const maxY = Math.max(padding, window.innerHeight - btnHeight - padding);
+
+      let newX = padding + Math.random() * (maxX - padding);
+      let newY = padding + Math.random() * (maxY - padding);
+      // تجنّب الوقوع فوق المؤشر أو اللمسة مباشرة
+      const pointerX = e && e.touches && e.touches[0]
+        ? e.touches[0].clientX
+        : (e ? e.clientX : null);
+      const pointerY = e && e.touches && e.touches[0]
+        ? e.touches[0].clientY
+        : (e ? e.clientY : null);
+
+      if (pointerX !== null && pointerY !== null) {
+        const dist = Math.hypot(newX - pointerX, newY - pointerY);
+        if (dist < 140) {
+          newX = pointerX < window.innerWidth / 2 ? maxX - padding : padding;
+          newY = pointerY < window.innerHeight / 2 ? maxY - padding : padding;
+        }
+      }
+
+      runawayBtn.style.left = `${newX}px`;
+      runawayBtn.style.top = `${newY}px`;
+    }
+
+    if (runawayBtn) {
+      ['pointerenter', 'mouseenter', 'pointerdown', 'touchstart', 'focus'].forEach(evt => {
+        runawayBtn.addEventListener(evt, moveButton, { passive: false });
+      });
+
+      runawayBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        moveButton(e);
+      });
+    }
+
+    // انفجار الورد وتشغيل الأغنية
+    function explodeSurprise() {
+      document.getElementById('step5').style.display = 'none';
+      document.getElementById('final-message').style.display = 'block';
+
+      const music = document.getElementById('bgMusic');
+      const note = document.getElementById('audioNote');
+
+      music.play().then(() => {
+        note.style.display = 'none';
+      }).catch((err) => {
+        console.error('تعذر تشغيل الأغنية:', err);
+        note.style.display = 'block';
+      });
+
+      startRoseShower();
+      if (!window.roseInterval) {
+        window.roseInterval = setInterval(createParticle, 180);
+      }
+    }
+
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      if (music.paused) {
+        music.play().catch(() => {});
+      } else {
+        music.pause();
+      }
+    }
+
+    function startRoseShower() {
+      for (let i = 0; i < 45; i++) {
+        setTimeout(createParticle, i * 35);
+      }
+    }
+
+    function createParticle() {
+      const emojis = ['🌹', '🌸', '💖', '💕', '❤️', '✨', '🌷'];
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      particle.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.fontSize = (Math.random() * 25 + 20) + 'px';
+      particle.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+
+      document.body.appendChild(particle);
+
+      setTimeout(() => {
+        particle.remove();
+      }, 6000);
+    }
+  </script>
+</body>
+</html>
